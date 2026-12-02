@@ -48,3 +48,4 @@
 
     -- 4) Delete rows
     DELETE FROM shape WHERE id = 1;
+w

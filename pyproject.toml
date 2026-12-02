@@ -4,15 +4,22 @@ version = "0.1.0"
 requires-python = ">=3.13.17"
 dependencies = [
     "duckdb>=2.0.1",
+    "fastmcp>=4.2.6",
     "genai-otel-instrument>=1.48.1",
     "langchain-ollama>=1.1.0",
     "langgraph>=1.2.22",
     "opencv-python>=5.1.0.95",
     "pandas>=3.1.1",
     "psycopg[binary]>=3.3.9",
+    "pymongo>=4.10.0",
 ]
 
 [dependency-groups]
 dev = [
     "pytest>=9.2.0",
+]
+
+[tool.pytest.ini_options]
+markers = [
+    "integration: tests that need external services (e.g. a running MongoDB)",
 ]

@@ -12,3 +12,5 @@ from core import Shape
 class ShapeRequest(BaseModel):
     name: Shape = Field(description="type of shape")
     size: int = Field(description="edge length or radius")
+
+    # good place for data cleanup or validation methods

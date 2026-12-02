@@ -1,4 +1,6 @@
 """Tests for MongoDBRepository; they need a running MongoDB server."""
+import os
+
 import pytest
 
 from models import Square
@@ -73,7 +75,8 @@ def test_unreachable_server_raises_repository_error():
 
 @pytest.mark.integration
 def test_closed_connection_raises_repository_error(mongo_repo, shapes):
-    repo = MongoDBRepository(database=mongo_repo._db.name)  # shares fixture's cleanup
+    uri = os.environ.get("MONGODB_URI", "mongodb://localhost:27017")
+    repo = MongoDBRepository(uri, database=mongo_repo._db.name)  # shares fixture's cleanup
     repo.close()
     with pytest.raises(ShapeRepositoryError):
         repo.load_all()

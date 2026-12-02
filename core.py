@@ -30,8 +30,18 @@ def calc_triangle(size: int, math_funcs: MathFunctions):
 def calc_hexagon(size: int, math_funcs: MathFunctions):
     return 6 * calc_triangle(size, math_funcs)
 
+def calc_rectangle(size: int, math_funcs: MathFunctions):
+    """assumption: size is the short edge, the long edge is twice as long"""
+    return size * 2 * size
 
-Shape = Literal["triangle", "square", "hexagon", "circle"]
+def calc_half_circle(size: int, math_funcs: MathFunctions):
+    return calc_circle(size, math_funcs) / 2
+
+def calc_octagon(size: int, math_funcs: MathFunctions):
+    return 2 * (1 + math_funcs.sqrt(2)) * size ** 2
+
+
+Shape = Literal["triangle", "square", "hexagon", "circle", "rectangle", "half-circle", "octagon"]
 
 # dispatch dictionary
 equations: dict[Shape, Callable[[int, MathFunctions], float]] = {
@@ -39,6 +49,9 @@ equations: dict[Shape, Callable[[int, MathFunctions], float]] = {
     "square": calc_square,
     "hexagon": calc_hexagon,
     "circle": calc_circle,
+    "rectangle": calc_rectangle,
+    "half-circle": calc_half_circle,
+    "octagon": calc_octagon,
 }
 
 
