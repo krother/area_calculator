@@ -53,7 +53,9 @@ class Square(Shape):
 
     def draw(self, frame: np.ndarray) -> None:
         """Draw the square onto the frame."""
-        frame[self.y : self.y + self.size, self.x : self.x + self.size] = self.color
+        frame[self.y : self.y + self.size, self.x : self.x + self.size] = (
+            self.color
+        )
 
     def modify_scale(self, mod: int) -> None:
         """Grow or shrink the square."""
@@ -63,7 +65,9 @@ class Square(Shape):
 class Circle(Shape):
     radius: int
 
-    def _draw_circle(self, frame: np.ndarray, radius: int, color: Color) -> None:
+    def _draw_circle(
+        self, frame: np.ndarray, radius: int, color: Color
+    ) -> None:
         """Fill a circle around the shape center."""
         Y, X = np.ogrid[0:MAXY, 0:MAXX]
         square_dist = (X - self.x) ** 2 + (Y - self.y) ** 2
@@ -102,8 +106,14 @@ class Triangle(Shape):
         points = np.array(
             [
                 [self.x, self.y - self.direction * 2 * height / 3],
-                [self.x - self.edge_length / 2, self.y + self.direction * height / 3],
-                [self.x + self.edge_length / 2, self.y + self.direction * height / 3],
+                [
+                    self.x - self.edge_length / 2,
+                    self.y + self.direction * height / 3,
+                ],
+                [
+                    self.x + self.edge_length / 2,
+                    self.y + self.direction * height / 3,
+                ],
             ]
         )
         cv2.fillPoly(frame, [np.round(points).astype(np.int32)], self.color)

@@ -26,7 +26,9 @@ def repo(tmp_path):  # pytest automagically creates this folder
 def mongo_repo():
     """Repository on a throw-away database; skipped if no MongoDB runs."""
     uri = os.environ.get("MONGODB_URI", "mongodb://localhost:27017")
-    r = MongoDBRepository(uri, database=f"test_{uuid.uuid4().hex}", timeout_ms=500)
+    r = MongoDBRepository(
+        uri, database=f"test_{uuid.uuid4().hex}", timeout_ms=500
+    )
     yield r
     r.drop_database()
     r.close()

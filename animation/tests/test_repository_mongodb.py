@@ -56,7 +56,9 @@ def test_different_databases_are_independent(mongo_repo, shapes):
 
 @pytest.mark.integration
 def test_unknown_kind_raises_repository_error(mongo_repo):
-    mongo_repo._collection.insert_one({"_id": 0, "kind": "Hexagon", "data": {}})
+    mongo_repo._collection.insert_one(
+        {"_id": 0, "kind": "Hexagon", "data": {}}
+    )
     with pytest.raises(ShapeRepositoryError):
         mongo_repo.load_all()
 

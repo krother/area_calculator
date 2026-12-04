@@ -57,13 +57,16 @@ class DuckDBShapeRepository(ShapeRepository):
     def save_all(self, shapes: list[Shape]) -> None:
         """Replace all stored shapes by the given shapes."""
         rows = [
-            (i, type(sh).__name__, sh.model_dump_json()) for i, sh in enumerate(shapes)
+            (i, type(sh).__name__, sh.model_dump_json())
+            for i, sh in enumerate(shapes)
         ]
         try:
             self._con.execute("BEGIN")
             self._con.execute("DELETE FROM shapes")
             if rows:
-                self._con.executemany("INSERT INTO shapes VALUES (?, ?, ?)", rows)
+                self._con.executemany(
+                    "INSERT INTO shapes VALUES (?, ?, ?)", rows
+                )
             self._con.execute("COMMIT")
         except duckdb.Error as err:
             self._con.execute("ROLLBACK")
@@ -103,17 +106,25 @@ class MongoDBRepository(ShapeRepository):
     ) -> None:
         """Connect to the server and fail early if it is unreachable."""
         try:
-            self._client = MongoClient(uri, serverSelectionTimeoutMS=timeout_ms)
+            self._client = MongoClient(
+                uri, serverSelectionTimeoutMS=timeout_ms
+            )
             self._client.admin.command("ping")
         except PyMongoError as err:
-            raise ShapeRepositoryError(f"cannot connect to {uri}: {err}") from err
+            raise ShapeRepositoryError(
+                f"cannot connect to {uri}: {err}"
+            ) from err
         self._db = self._client[database]
         self._collection = self._db[collection]
 
     def save_all(self, shapes: list[Shape]) -> None:
         """Replace all stored shapes by the given shapes."""
         docs = [
-            {"_id": i, "kind": type(sh).__name__, "data": sh.model_dump(mode="json")}
+            {
+                "_id": i,
+                "kind": type(sh).__name__,
+                "data": sh.model_dump(mode="json"),
+            }
             for i, sh in enumerate(shapes)
         ]
         try:

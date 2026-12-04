@@ -19,6 +19,9 @@ dev = [
     "pytest>=9.2.0",
 ]
 
+[tool.ruff]
+line-length = 79
+
 [tool.pytest.ini_options]
 markers = [
     "integration: tests that need external services (e.g. a running MongoDB)",

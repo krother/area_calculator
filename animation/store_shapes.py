@@ -58,7 +58,9 @@ def create_shapes(count: int = 100) -> list[Shape]:
                     random.randint(50, 255),
                     random.randint(50, 255),
                 ),
-                move=Move(xspeed=random.randint(-5, 5), yspeed=random.randint(-5, 5)),
+                move=Move(
+                    xspeed=random.randint(-5, 5), yspeed=random.randint(-5, 5)
+                ),
             )
         )
     return shapes
