@@ -1,7 +1,5 @@
 """Shape models that can move and draw themselves."""
 
-
-
 from typing import Self
 
 import cv2
@@ -130,9 +128,42 @@ class Triangle(Shape):
         return cls(x=x, y=y, edge_length=42, color=BLUE, direction=-1)
 
 
+class Spaceship(Shape):
+    size: int = 40  # body length
+
+    def draw(self, frame: np.ndarray) -> None:
+        """Draw a spaceship pointing right: hull, cockpit and flame."""
+        s = self.size
+        hull = np.array(
+            [
+                [self.x + s, self.y],
+                [self.x, self.y - s // 3],
+                [self.x - s // 2, self.y - s // 2],
+                [self.x - s // 2, self.y + s // 2],
+                [self.x, self.y + s // 3],
+            ],
+            np.int32,
+        )
+        flame = np.array(
+            [
+                [self.x - s // 2, self.y - s // 6],
+                [self.x - s, self.y],
+                [self.x - s // 2, self.y + s // 6],
+            ],
+            np.int32,
+        )
+        cv2.fillPoly(frame, [flame], ORANGE)
+        cv2.fillPoly(frame, [hull], self.color)
+        cv2.circle(frame, (self.x + s // 4, self.y), s // 8, BLUE, -1)
+
+    def modify_scale(self, mod: int) -> None:
+        """Grow or shrink the spaceship."""
+        self.size += mod
+
+
 # TODO: could implement a Serializer method in Shape that exports a shape object to JSON
 SHAPE_CLASSES: dict[str, type[Shape]] = {
-    cls.__name__: cls for cls in (Square, Circle, Donut, Triangle)
+    cls.__name__: cls for cls in (Square, Circle, Donut, Triangle, Spaceship)
 }
 
 # penguin

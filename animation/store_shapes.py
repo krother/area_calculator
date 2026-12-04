@@ -12,6 +12,7 @@ from models import (
     Donut,
     Move,
     Shape,
+    Spaceship,
     Square,
     Triangle,
 )
@@ -63,6 +64,9 @@ def create_shapes(count: int = 100) -> list[Shape]:
                 ),
             )
         )
+    shapes.append(
+        Spaceship(x=0, y=100, color=(200, 200, 200), move=Move(xspeed=3))
+    )
     return shapes
 
 

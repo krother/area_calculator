@@ -1,0 +1,27 @@
+repos:
+  - repo: local
+    hooks:
+      - id: ruff-check
+        name: ruff check
+        entry: bash -c 'cd animation && uv run ruff check .'
+        language: system
+        pass_filenames: false
+        types: [python]
+      - id: ruff-format
+        name: ruff format
+        entry: bash -c 'cd animation && uv run ruff format .'
+        language: system
+        pass_filenames: false
+        types: [python]
+      - id: ty
+        name: ty check
+        entry: bash -c 'cd animation && uv run ty check .'
+        language: system
+        pass_filenames: false
+        types: [python]
+      - id: pytest
+        name: pytest
+        entry: bash -c 'cd animation && uv run pytest -m "not integration"'
+        language: system
+        pass_filenames: false
+        types: [python]

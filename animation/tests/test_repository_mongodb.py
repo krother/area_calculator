@@ -3,6 +3,7 @@
 import os
 
 import pytest
+from pydantic import ValidationError
 
 from models import Square
 from repository import MongoDBRepository, ShapeRepositoryError
@@ -66,7 +67,7 @@ def test_unknown_kind_raises_repository_error(mongo_repo):
 @pytest.mark.integration
 def test_invalid_data_raises_error(mongo_repo):
     mongo_repo._collection.insert_one({"_id": 0, "kind": "Square", "data": {}})
-    with pytest.raises(Exception):  # pydantic ValidationError
+    with pytest.raises(ValidationError):
         mongo_repo.load_all()
 
 
