@@ -1,4 +1,5 @@
 """Repository that isolates shape persistence from the rest of the program."""
+
 from abc import ABC, abstractmethod
 
 import duckdb
@@ -14,6 +15,7 @@ class ShapeRepositoryError(Exception):
 
 class ShapeRepository(ABC):
     """Interface that every shape database has to implement."""
+
     # TODO: should the repository be able to manage multiple sets of shapes?
 
     @abstractmethod
@@ -26,7 +28,6 @@ class ShapeRepository(ABC):
 
 
 class DictionaryRepository(ShapeRepository):
-
     def __init__(self) -> None:
         """constructor: automatically called when the object is created"""
         super().__init__()
@@ -56,8 +57,7 @@ class DuckDBShapeRepository(ShapeRepository):
     def save_all(self, shapes: list[Shape]) -> None:
         """Replace all stored shapes by the given shapes."""
         rows = [
-            (i, type(sh).__name__, sh.model_dump_json())
-            for i, sh in enumerate(shapes)
+            (i, type(sh).__name__, sh.model_dump_json()) for i, sh in enumerate(shapes)
         ]
         try:
             self._con.execute("BEGIN")
@@ -148,5 +148,6 @@ class MongoDBRepository(ShapeRepository):
     def close(self) -> None:
         """Close the database connection."""
         self._client.close()
+
 
 # penguin

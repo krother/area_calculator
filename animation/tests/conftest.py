@@ -12,7 +12,6 @@ from repository import (
     DictionaryRepository,
     DuckDBShapeRepository,
     MongoDBRepository,
-    ShapeRepositoryError,
 )
 
 
@@ -36,7 +35,6 @@ def mongo_repo():
 @pytest.fixture
 def dict_repo():
     return DictionaryRepository()
-
 
 
 @pytest.fixture

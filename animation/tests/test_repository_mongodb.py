@@ -1,4 +1,5 @@
 """Tests for MongoDBRepository; they need a running MongoDB server."""
+
 import os
 
 import pytest
@@ -26,7 +27,7 @@ def test_save_replaces_old_shapes(mongo_repo, shapes):
 def test_saving_empty_list_clears_shapes(mongo_repo, shapes):
     mongo_repo.save_all(shapes)
     mongo_repo.save_all([])
-    # OUCH: Claude invented a requirement that it did not ask about 
+    # OUCH: Claude invented a requirement that it did not ask about
     # TODO: decice what to do about this
     assert mongo_repo.load_all() == []
 
@@ -76,7 +77,9 @@ def test_unreachable_server_raises_repository_error():
 @pytest.mark.integration
 def test_closed_connection_raises_repository_error(mongo_repo, shapes):
     uri = os.environ.get("MONGODB_URI", "mongodb://localhost:27017")
-    repo = MongoDBRepository(uri, database=mongo_repo._db.name)  # shares fixture's cleanup
+    repo = MongoDBRepository(
+        uri, database=mongo_repo._db.name
+    )  # shares fixture's cleanup
     repo.close()
     with pytest.raises(ShapeRepositoryError):
         repo.load_all()

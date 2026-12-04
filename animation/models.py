@@ -1,4 +1,5 @@
 """Shape models that can move and draw themselves."""
+
 from typing import Self
 
 import cv2
@@ -29,9 +30,7 @@ class Move(BaseModel):
         shape.x += self.xspeed
         shape.y += self.yspeed
         shape.modify_scale(self.scale_mod)
-        a, b, c = (
-            (x + y) % 256 for x, y in zip(shape.color, self.color_mod)
-        )
+        a, b, c = ((x + y) % 256 for x, y in zip(shape.color, self.color_mod))
         shape.color = (a, b, c)
 
 
@@ -54,8 +53,7 @@ class Square(Shape):
 
     def draw(self, frame: np.ndarray) -> None:
         """Draw the square onto the frame."""
-        frame[self.y:self.y + self.size,
-              self.x:self.x + self.size] = self.color
+        frame[self.y : self.y + self.size, self.x : self.x + self.size] = self.color
 
     def modify_scale(self, mod: int) -> None:
         """Grow or shrink the square."""
@@ -69,7 +67,7 @@ class Circle(Shape):
         """Fill a circle around the shape center."""
         Y, X = np.ogrid[0:MAXY, 0:MAXX]
         square_dist = (X - self.x) ** 2 + (Y - self.y) ** 2
-        frame[square_dist < radius ** 2] = color
+        frame[square_dist < radius**2] = color
 
     def draw(self, frame: np.ndarray) -> None:
         """Draw the circle onto the frame."""
@@ -101,11 +99,13 @@ class Triangle(Shape):
     def draw(self, frame: np.ndarray) -> None:
         """Draw an equilateral triangle. Direction is -1/1."""
         height = self.edge_length * np.sqrt(3) / 2
-        points = np.array([
-            [self.x, self.y - self.direction * 2 * height / 3],
-            [self.x - self.edge_length / 2, self.y + self.direction * height / 3],
-            [self.x + self.edge_length / 2, self.y + self.direction * height / 3],
-        ])
+        points = np.array(
+            [
+                [self.x, self.y - self.direction * 2 * height / 3],
+                [self.x - self.edge_length / 2, self.y + self.direction * height / 3],
+                [self.x + self.edge_length / 2, self.y + self.direction * height / 3],
+            ]
+        )
         cv2.fillPoly(frame, [np.round(points).astype(np.int32)], self.color)
 
     def modify_scale(self, mod: int) -> None:

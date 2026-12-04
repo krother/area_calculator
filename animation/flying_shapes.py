@@ -2,6 +2,7 @@
 
 Run store_shapes.py first.
 """
+
 import cv2
 import numpy as np
 
@@ -24,8 +25,8 @@ def run(repo: ShapeRepository) -> None:
     shapes = repo.load_all()
     background = np.zeros((MAXY, MAXX, 3), np.uint8)
     while True:
-        cv2.imshow('frame', animate_step(shapes, background))
-        if chr(cv2.waitKey(1) & 0xFF) == 'q':
+        cv2.imshow("frame", animate_step(shapes, background))
+        if chr(cv2.waitKey(1) & 0xFF) == "q":
             break
     cv2.destroyAllWindows()
 
