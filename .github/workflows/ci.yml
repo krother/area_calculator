@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: animation
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.13"
+      - run: uv sync --locked
+      - name: ruff
+        run: uv run ruff check .
+      - name: ty
+        if: ${{ !cancelled() }}
+        run: uv run ty check
+      - name: pytest
+        if: ${{ !cancelled() }}
+        run: uv run pytest -m "not integration"
