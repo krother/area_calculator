@@ -6,6 +6,7 @@ from models import (
     GREEN,
     ORANGE,
     PURPLE,
+    YELLOW,
     Circle,
     Donut,
     Move,
@@ -29,6 +30,9 @@ def create_shapes(count: int = 100) -> list[Shape]:
         Triangle(x=800, y=500, edge_length=50, color=BLUE, direction=1,
                  move=Move(xspeed=-1, yspeed=-1, color_mod=(0, 0, 1))),
         Triangle.blue_upsidedown_triangle(50, 50),
+        Circle(x=400, y=300, radius=40, color=YELLOW),
+        Square(x=1000, y=200, size=40, color=YELLOW),
+        Triangle(x=300, y=600, edge_length=60, color=YELLOW, direction=1),
     ]
     for _ in range(count):
         shapes.append(Square(

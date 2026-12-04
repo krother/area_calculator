@@ -10,6 +10,7 @@ GREEN = (0, 255, 0)
 PURPLE = (192, 0, 192)
 BLUE = (192, 0, 0)
 ORANGE = (0, 128, 255)  # blue-green-red
+YELLOW = (0, 255, 255)
 
 MAXX = 1200
 MAXY = 800

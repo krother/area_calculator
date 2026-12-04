@@ -9,7 +9,7 @@ The folder contains a Python program that displays animated shapes.
 
 ## Architecture
 
-- use uv to manage the python project
+- use uv to manage the Python project
 - one script stores shapes into a database
 - one script loads shapes and displays them
 
