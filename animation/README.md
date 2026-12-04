@@ -1,6 +1,9 @@
 
 # Flying Shapes
 
+[![CI](https://github.com/krother/area_calculator/actions/workflows/ci.yml/badge.svg)](https://github.com/krother/area_calculator/actions/workflows/ci.yml)
+
+
 ## Installation
 
 uv sync

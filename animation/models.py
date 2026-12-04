@@ -1,5 +1,7 @@
 """Shape models that can move and draw themselves."""
 
+
+
 from typing import Self
 
 import cv2
